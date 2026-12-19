@@ -1,0 +1,12 @@
+{% if page.collection == "posts" %}
+{% assign published = page.date | date: "%Y-%m-%d" %}
+<header class="reading-head">
+    <h1>{{ page.title | escape }}</h1>
+    <div class="reading-meta">
+        <time datetime="{{ published }}">{{ published }}</time>
+        {% for nav in site.data.navi %}
+            {% if page.categories contains nav.categories %} · {{ nav.title | escape }}{% endif %}
+        {% endfor %}
+    </div>
+</header>
+{% endif %}

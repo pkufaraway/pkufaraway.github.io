@@ -2,7 +2,12 @@
 <link rel="stylesheet" href="/css/header.css">
 
 <div>
-{% for nav in navi %}
-    <a class="button" href="{{ nav.url }}"> {{ nav.title }} </a>
+{% for nav in navigation %}
+    <a class="button" href="{{ nav.url }}"
+       {% if page.url == nav.url %}
+           aria-current="page"
+       {% elsif page.url == "/" and nav.categories == "all" %}
+           aria-current="true"
+       {% endif %}> {{ nav.title }} </a>
 {% endfor %}
 </div>
