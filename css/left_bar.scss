@@ -76,3 +76,24 @@ $font-sans: "Lexend Deca", "Noto Sans SC", Verdana, "Helvetica Neue", Helvetica,
         font-size: .88rem;
     }
 }
+
+/* Make the picture wrapper occupy the same slot as the original portrait. */
+.myself .portrait-picture {
+    display: block;
+}
+.myself .portrait-picture .portrait {
+    display: block;
+}
+
+@media screen and (min-width: 720px) {
+    .myself .portrait-picture {
+        float: right;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 719px) {
+    .myself .portrait-picture {
+        flex: 0 0 47px;
+    }
+}
