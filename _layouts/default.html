@@ -17,7 +17,8 @@
             {% include header.html %}
         </div>
         <div class="post">
-            <p> {{ page.content }}</p>
+            {% include reading_head.html %}
+            {{ page.content }}
         </div>
     </div>
 </div>

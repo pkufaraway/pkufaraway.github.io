@@ -2,42 +2,27 @@
 ---
 
 $greengrey: #2F4F4F;
-$bluegrey: #778899;
 $font-sans: "Lexend Deca", "Noto Sans SC", Verdana, "Helvetica Neue", Helvetica, Tahoma, Arial;
 
-//This is the stylesheet config for header.
-.button {
+.nav_list .button {
     font-family: $font-sans;
     border-radius: 12px;
-    padding: 20px 0px;
+    padding: 4px 3px 7px;
     text-align: center;
-    text-decoration: none;
     display: inline-block;
-    font-size: 25px;
-    margin: 0px 5px;
-}
-
-a.button:link {
+    font-size: clamp(1rem, 2vw, 1.375rem);
+    font-weight: 600;
+    margin: 0 10px 0 5px;
     color: $greengrey;
-    font-style: normal;
-}
+    text-underline-offset: .38em;
 
-/* visited link */
-a.button:visited {
-    color: $greengrey;
-    font-style: normal;
-}
+    &[aria-current="page"],
+    &[aria-current="true"] {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+    }
 
-/* mouse over link */
-a.button:hover {
-    color: $bluegrey;
-    font-style: normal;
-}
-
-
-
-/* selected link */
-a.button:active {
-    color: blue;
-    font-style: normal;
+    @media screen and (max-width: 719px) {
+        margin-right: 7px;
+    }
 }
