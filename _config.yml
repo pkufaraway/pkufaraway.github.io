@@ -33,14 +33,13 @@ owner:
     github: pkufaraway
     email: lyy910619@gmail.com
     linkedin: yaoyuan-liu-463142a9/
-# Exclude from processing.
-# The following items will not be processed, by default. Create a custom list
-# to override the default setting.
-# exclude:
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+
+# Jekyll 3 replaces its defaults when exclude is set. GitHub Pages also
+# excludes CNAME by default. Keep all of vendor/ out of the site.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/
+  - CNAME
+  - new_post.py
