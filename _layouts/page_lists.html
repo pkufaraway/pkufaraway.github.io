@@ -21,18 +21,17 @@
             {% for post in site.posts %}
                 {% if page.catalog==null or post.categories contains page.catalog %}
                 <div class="post_block">
-                    <div class="post_title_block">
-                        <a class="post_title" href={{ post.url }}> {{ post.title }}</a>
-                        <p class="abstract">{{ post.content | strip_html | truncate: 200 }}</p>
-                    </div>
-
                     <div class="post_small_metadata">
-                    {{ post.date | date: "%Y-%m-%d %H:%M, %Z" }} 分类:
-                    {% for nav in navi %}
-                        {% if post.categories contains nav.categories %}
-                        <a class="nav_title" href="{{ nav.url }}"> {{ nav.title }}  </a>
-                        {% endif %}
-                    {% endfor %}
+                        {% for nav in navi %}
+                            {% if post.categories contains nav.categories %}
+                            <a class="nav_title" href="{{ nav.url | escape }}">{{ nav.title | escape }}</a> ·
+                            {% endif %}
+                        {% endfor %}
+                        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+                    </div>
+                    <div class="post_title_block">
+                        <a class="post_title" href="{{ post.url | escape }}">{{ post.title | escape }}</a>
+                        <p class="abstract">{% include card_summary.html post=post %}</p>
                     </div>
                 </div>
                 {% endif %}

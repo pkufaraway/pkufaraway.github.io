@@ -1,0 +1,30 @@
+{%- comment -%}Keep older plain-text excerpts. Jekyll's automatic excerpts are rendered HTML.{%- endcomment -%}
+{%- assign summary = include.post.card_summary | strip -%}
+{%- assign excerpt = include.post.excerpt | strip -%}
+{%- assign first_char = excerpt | slice: 0 -%}
+{%- if summary == empty and first_char != '<' -%}
+    {%- assign summary = excerpt -%}
+{%- endif -%}
+{%- if summary != empty -%}
+    {{- summary | escape -}}
+{%- else -%}
+    {%- comment -%}Prefer the first paragraph over a heading. Keep going after a short greeting.{%- endcomment -%}
+    {%- assign blocks = include.post.content | split: '</p>' -%}
+    {%- for block in blocks -%}
+        {%- assign text = block | split: '<p>' | last | strip_html | normalize_whitespace -%}
+        {%- if forloop.first and text contains '一亩三分地' -%}
+            {%- assign note = text | remove: ' ' | remove: '。' -%}
+            {%- case note -%}
+                {%- when '原文发在一亩三分地', '原文发表于一亩三分地', '原文发布于一亩三分地', '同时也发布在一亩三分地' -%}
+                    {%- continue -%}
+            {%- endcase -%}
+            {%- assign last_clause = note | split: '，' | last -%}
+            {%- if last_clause == '我把这篇文章发在了一亩三分地' or note contains '发在一亩三分地这次搬到博客' -%}
+                {%- continue -%}
+            {%- endif -%}
+        {%- endif -%}
+        {%- assign summary = summary | append: ' ' | append: text | strip -%}
+        {%- if summary.size >= 20 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {{- summary | escape_once -}}
+{%- endif -%}
