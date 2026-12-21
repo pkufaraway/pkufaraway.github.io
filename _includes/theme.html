@@ -1,0 +1,47 @@
+<script>
+(() => {
+    const key = "blog-theme";
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    const root = document.documentElement;
+    let preference, button;
+
+    function applyTheme() {
+        const dark = preference === "dark" || (preference !== "light" && system.matches);
+        root.dataset.theme = dark ? "dark" : "light";
+        root.style.colorScheme = root.dataset.theme;
+        if (button) {
+            button.setAttribute("aria-pressed", String(dark));
+            button.title = dark ? "切换到日间模式" : "切换到夜间模式";
+        }
+    }
+
+    function restoreTheme() {
+        // Storage may be disabled. The toggle still works on the current page.
+        try { preference = localStorage.getItem(key); } catch {}
+        applyTheme();
+    }
+
+    // Apply the preference before the stylesheets load and the page is painted.
+    restoreTheme();
+    document.addEventListener("DOMContentLoaded", () => {
+        button = document.getElementById("theme-toggle");
+        if (!button) return;
+        applyTheme();
+        button.hidden = false;
+        button.addEventListener("click", () => {
+            preference = root.dataset.theme === "dark" ? "light" : "dark";
+            applyTheme();
+            try { localStorage.setItem(key, preference); } catch {}
+        });
+    });
+
+    if (system.addEventListener) system.addEventListener("change", applyTheme);
+    else system.addListener(applyTheme);
+    window.addEventListener("storage", event => {
+        if (event.key === key || event.key === null) restoreTheme();
+    });
+    window.addEventListener("pageshow", event => {
+        if (event.persisted) restoreTheme();
+    });
+})();
+</script>

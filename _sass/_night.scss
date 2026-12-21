@@ -1,0 +1,47 @@
+html[data-theme="dark"] {
+    $page: #151c1b;
+    $surface: #202b28;
+    $heading: #d5e7df;
+    $text: #bac8c1;
+    $muted: #97ada2;
+    $rule: #303f39;
+    $accent: #9bd0b7;
+
+    background: $page;
+    body { background: $page; color: $text; }
+    .right_content, .post_block, .post .reading-head, hr { border-color: $rule; }
+    .post_block:hover, .theme-toggle:hover { background-color: $surface; }
+    .post_list a.post_title, .post h1, .post h2, .post h3,
+    .post h4, .post h5, .post h6 { color: $heading; }
+    .abstract { color: $text; }
+    .post_small_metadata, .post_small_metadata a, .reading-meta { color: $muted; }
+    .post a, .contacts .author-social, .nav_list .button, .theme-toggle { color: $accent; }
+    .post a {
+        text-decoration: underline;
+        text-underline-offset: .18em;
+        &:hover { color: $heading; text-decoration-thickness: 2px; }
+    }
+    :focus-visible { outline-color: $accent; }
+
+    blockquote { color: $muted; border-color: $accent; }
+    table, table th, table td { color: $text; border-color: #475e54; }
+    table tr:nth-child(even) { background: #1b2422; }
+    table th { background: $surface; color: $heading; }
+
+    pre, code, .highlight {
+        color: $heading;
+        border-color: $rule;
+        background: $surface;
+    }
+
+    // Keep Rouge tokens readable on the darker code surface.
+    .highlight {
+        .c, .c1, .cm, .cp, .cs, .gh, .go, .gp, .gu, .bp, .w { color: $muted; }
+        .k, .kc, .kd, .kp, .kr, .kt, .nc, .nn, .nt, .ow { color: #b8c9ff; }
+        .na, .nb, .ne, .nf, .ni, .no, .nv, .vc, .vg, .vi { color: $accent; }
+        .m, .mf, .mh, .mi, .mo, .il { color: #e1bef8; }
+        .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx { color: #f0cc99; }
+        .err, .gd, .gd .x, .gr, .gt { color: #ffb5ae; background: #432e30; }
+        .gi, .gi .x { color: #bbebc2; background: #254035; }
+    }
+}
