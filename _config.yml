@@ -10,11 +10,10 @@
 
 # Site settings
 # These are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
+# you will see them accessed via {{ site.title }}, {{ site.description }}, and so on.
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 title: Yaoyuan
-email: lyy910619@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
   这是我自己随便写写东西的地方
 baseurl: "" # the subpath of your site, e.g. /blog
@@ -31,7 +30,6 @@ timezone: PST8PDT
 
 owner:
     github: pkufaraway
-    email: lyy910619@gmail.com
     linkedin: yaoyuan-liu-463142a9/
 
 # Jekyll 3 replaces its defaults when exclude is set. GitHub Pages also
