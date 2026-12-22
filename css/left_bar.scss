@@ -15,6 +15,7 @@ $font-sans: "Lexend Deca", "Noto Sans SC", Verdana, "Helvetica Neue", Helvetica,
     text-align: left;
     @media screen and (max-width: 719px) {
         width: 50%;
+        min-width: 170px;
     }
 }
 .contacts .author-social {

@@ -1,4 +1,4 @@
-<script>
+{% unless include.external %}<script>{% endunless %}
 (() => {
     const key = "blog-theme";
     const system = window.matchMedia("(prefers-color-scheme: dark)");
@@ -44,4 +44,4 @@
         if (event.persisted) restoreTheme();
     });
 })();
-</script>
+{% unless include.external %}</script>{% endunless %}
