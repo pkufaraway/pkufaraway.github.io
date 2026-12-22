@@ -1,7 +1,6 @@
 ---
 ---
 
-$greengrey: #2F4F4F;
 $font-sans: "Lexend Deca", "Noto Sans SC", Verdana, "Helvetica Neue", Helvetica, Tahoma, Arial;
 
 .nav_list > div {
@@ -18,11 +17,11 @@ $font-sans: "Lexend Deca", "Noto Sans SC", Verdana, "Helvetica Neue", Helvetica,
     padding: 8px;
     border: 0;
     border-radius: 50%;
-    color: $greengrey;
+    color: var(--accent);
     background: transparent;
     cursor: pointer;
 
-    &:hover { background-color: rgba($greengrey, .08); }
+    &:hover { background-color: var(--surface); }
     &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
     svg {
@@ -49,7 +48,7 @@ $font-sans: "Lexend Deca", "Noto Sans SC", Verdana, "Helvetica Neue", Helvetica,
     font-size: clamp(1rem, 2vw, 1.375rem);
     font-weight: 600;
     margin: 0 10px 0 5px;
-    color: $greengrey;
+    color: var(--accent);
     text-underline-offset: .38em;
 
     &[aria-current="page"],

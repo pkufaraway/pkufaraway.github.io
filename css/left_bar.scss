@@ -4,7 +4,6 @@
 //stylesheet for left_bar
 
 
-$greengrey: #2F4F4F;
 $font-sans: "Lexend Deca", "Noto Sans SC", Verdana, "Helvetica Neue", Helvetica, Tahoma, Arial;
 
 /* Default social media links in author sidebar */
@@ -21,7 +20,7 @@ $font-sans: "Lexend Deca", "Noto Sans SC", Verdana, "Helvetica Neue", Helvetica,
 .contacts .author-social {
   margin-top: 10px;
   display: inline-block;
-  color: $greengrey;
+  color: var(--accent);
   font-size: 1.03rem;
   svg {
     width: 1.285714em;

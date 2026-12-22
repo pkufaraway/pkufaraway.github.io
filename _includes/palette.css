@@ -1,0 +1,33 @@
+/* Shared by the blog, editor and sandboxed article preview. */
+:root {
+  --page: #f7f6fa;
+  --ink: #363248;
+  --accent: #67587f;
+  --muted: #706682;
+  --edge: #dfd9ea;
+  --surface: #eeebf4;
+  --source: #f2f0f7;
+  --key: #54488b;
+  --link: #3f528b;
+  --value: #8c4660;
+  --number: #7e4485;
+  --danger: #962f4e;
+  --removed: #f8e3ea;
+  --added: #e1e7fa;
+}
+:root[data-theme="dark"] {
+  --page: #211f2a;
+  --ink: #e6e0f0;
+  --accent: #bca9e2;
+  --muted: #b4a8c9;
+  --edge: #433b53;
+  --surface: #302b3f;
+  --source: #272431;
+  --key: #c7b5f2;
+  --link: #bacbff;
+  --value: #f5c19c;
+  --number: #e0b6f3;
+  --danger: #ffb5c8;
+  --removed: #492c3c;
+  --added: #303956;
+}
