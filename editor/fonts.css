@@ -1,0 +1,10 @@
+@font-face {
+  font-family: 'Lexend Deca';
+  font-display: swap;
+  src: url(fonts/lexend-deca-latin-400-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-display: swap;
+  src: url(fonts/noto-sans-sc-chinese-simplified-400-normal.woff2) format('woff2');
+}

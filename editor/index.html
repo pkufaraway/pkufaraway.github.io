@@ -1,0 +1,90 @@
+---
+layout: null
+title: Editor
+permalink: /editor/
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' data:; media-src data:; font-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'">
+{% include page_title.html %}
+{% include favicon.html %}
+<script src="theme.js"></script>
+<link rel="stylesheet" href="{{ '/css/header.css' | relative_url }}">
+<link rel="preload" href="fonts/lexend-deca-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/noto-sans-sc-chinese-simplified-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script defer src="fallback.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body translate="no">
+<header class="mainbar">
+  <div class="doc-group">
+    <a class="brand" href="{{ '/' | relative_url }}" title="返回博客首页" aria-label="返回博客首页">
+      <img src="{{ '/assets/img/myself.png' | relative_url }}" width="37" height="37" alt=""><strong>写作台</strong>
+    </a>
+    <span class="separator"></span>
+    <button id="drafts" aria-haspopup="dialog" title="本机草稿"><span id="docName">本机草稿</span><i data-i="ChevronDown"></i></button>
+    <button data-do="new" class="icon" aria-label="新建文章" title="新建文章"><i data-i="Plus"></i></button>
+  </div>
+  <nav id="modes" aria-label="视图">
+    <button data-mode="edit" title="只看编辑区"><i data-i="PenLine"></i>编辑</button>
+    <button data-mode="split" aria-pressed="true" title="并排编辑和预览"><i data-i="Columns2"></i>分栏</button>
+    <button data-mode="preview" title="只看预览"><i data-i="BookOpen"></i>预览</button>
+  </nav>
+  <div class="actions">
+    {% include theme_button.html %}
+    <button id="import" aria-label="导入 Markdown 文件" title="导入 Markdown 文件"><i data-i="FolderOpen"></i><span>导入</span></button>
+    <button id="copy" aria-label="复制 Markdown" title="复制完整 Markdown"><i data-i="Copy"></i><span>复制</span></button>
+    <button class="primary" id="download" title="下载 Markdown 文件" aria-label="下载 Markdown 文件"><i data-i="Download"></i><span>下载 .md</span></button>
+  </div>
+</header>
+<main id="work" data-view="split">
+  <section class="pane source" aria-label="Markdown 编辑区">
+    <div class="bar editbar">
+      <div id="tools" role="toolbar" aria-label="编辑工具栏"></div>
+      <button id="meta" aria-label="文章设置" title="文章设置"><i data-i="Settings2"></i><span>文章设置</span></button>
+    </div>
+    <div id="editor"></div>
+  </section>
+  <div id="splitter" tabindex="0" role="separator" aria-label="调整分栏宽度" aria-orientation="vertical" aria-valuenow="50" aria-valuemin="30" aria-valuemax="70"></div>
+  <section class="pane preview" aria-label="博客文章预览">
+    <div class="bar previewbar">
+      <div class="view-label"><i data-i="BookOpen"></i>博客预览</div>
+      <button id="engine" aria-label="查看渲染说明" aria-haspopup="dialog"><span class="light"></span><span id="engineName">准备中</span></button>
+      <button id="sync" title="同步滚动" aria-pressed="true"><i data-i="Link2"></i><span>同步滚动</span></button>
+      <button id="widen" class="icon" aria-label="展开预览" title="展开预览"><i data-i="Maximize2"></i></button>
+    </div>
+    <div id="notes" hidden></div>
+    <div id="scroll" tabindex="0" aria-label="文章正文">
+      <div id="page">
+        <div id="measure" inert aria-hidden="true"></div>
+        <iframe id="paper" title="文章预览" sandbox="" referrerpolicy="no-referrer"
+                data-styles="{{ '/css/index_config.css' | relative_url }}"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="status">
+  <span id="persist" role="status"><i data-i="CheckCheck"></i><span>保存在本机</span></span>
+  <span class="separator"></span>
+  <span id="words"></span><span id="time"></span>
+  <div class="spacer"></div>
+  <span id="position"></span><button id="files" title="本地素材"><i data-i="Paperclip"></i><span>素材</span></button>
+  <button id="help" title="使用说明和快捷键" aria-label="使用说明和快捷键"><i data-i="CircleHelp"></i></button>
+</footer>
+<div id="popover" class="menu" hidden></div>
+<dialog id="modal">
+  <div class="modal-top"><h2 id="modalTitle"></h2><button class="icon" title="关闭" aria-label="关闭" id="close"><i data-i="X"></i></button></div>
+  <div id="modalBody" spellcheck="false"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<input id="mdFile" type="file" hidden accept=".md,.markdown,.mdown,.txt,.mkd,text/markdown,text/plain">
+<input id="attachment" type="file" hidden multiple accept="image/png,image/jpeg,image/webp,image/gif,image/avif,video/mp4,video/webm,video/ogg">
+<noscript>请开启 JavaScript，以便在本机编辑和预览文章。</noscript>
+</body>
+</html>

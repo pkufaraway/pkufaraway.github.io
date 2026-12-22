@@ -1,0 +1,48 @@
+/* The frame and the inert text measuring layer share the blog's article CSS. */
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+.post {
+  display: flow-root;
+  margin-inline: auto;
+  padding-block: 22px 80px;
+  width: calc(100% - 52px);
+  font-family:
+    'Lexend Deca', 'Noto Sans SC', Verdana, 'Helvetica Neue', Helvetica, Tahoma, Arial, sans-serif;
+}
+@media (max-width: 520px) {
+  .post {
+    padding-block: 9px 62px;
+    width: calc(100% - 34px);
+  }
+}
+.post .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: 30px;
+}
+.post .table-scroll > table {
+  margin-bottom: 0;
+}
+.post video {
+  max-width: 100%;
+  height: auto;
+}
+.post a[aria-disabled='true'] {
+  cursor: help;
+}
+.post .media-placeholder {
+  display: block;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  color: inherit;
+  background: rgba(95, 135, 120, 0.08);
+  border: 1px dashed currentColor;
+}
+.post .empty {
+  color: #52635f;
+}
+html[data-theme='dark'] .post .empty {
+  color: #97ada2;
+}
