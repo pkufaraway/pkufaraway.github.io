@@ -37,12 +37,9 @@ html[data-theme='dark'] {
   padding: 10px 14px;
   font-size: 0.9rem;
   color: inherit;
-  background: rgba(95, 135, 120, 0.08);
+  background: var(--surface);
   border: 1px dashed currentColor;
 }
 .post .empty {
-  color: #52635f;
-}
-html[data-theme='dark'] .post .empty {
-  color: #97ada2;
+  color: var(--muted);
 }
