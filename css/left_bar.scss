@@ -12,10 +12,6 @@ $font-sans: "Lexend Deca", "Noto Sans SC", Verdana, "Helvetica Neue", Helvetica,
     font-size: 100%;
     padding-left: 5px;
     text-align: left;
-    @media screen and (max-width: 719px) {
-        width: 50%;
-        min-width: 170px;
-    }
 }
 .contacts .author-social {
   margin-top: 10px;
@@ -66,8 +62,8 @@ $font-sans: "Lexend Deca", "Noto Sans SC", Verdana, "Helvetica Neue", Helvetica,
     }
 
     .contacts {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
         gap: 7px 12px;
         padding: 0;
     }
