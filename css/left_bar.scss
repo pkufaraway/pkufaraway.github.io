@@ -62,13 +62,14 @@ $font-sans: "Lexend Deca", "Noto Sans SC", Verdana, "Helvetica Neue", Helvetica,
     }
 
     .contacts {
-        display: grid;
-        grid-template-columns: repeat(2, max-content);
+        display: flex;
+        flex-wrap: wrap;
         gap: 7px 12px;
         padding: 0;
     }
 
     .contacts .author-social {
+        margin-top: 0;
         font-size: .88rem;
     }
 }
